@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Birthday Prank Landing Page</title>
+  <meta name="description" content="A colourful, premium-styled prank landing page for your friend's birthday." />
+  <style>
+    /* ----- Premium colourful animated gradient background ----- */
+    :root{
+      --bg1:#6a11cb;
+      --bg2:#2575fc;
+      --bg3:#ff6a88;
+      --bg4:#ffc371;
+      --glass:#0b122033;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --accent:#00d084;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', 'Noto Sans', Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+      color:var(--text);
+      background: linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg3),var(--bg4));
+      background-size: 300% 300%;
+      animation: moveGradient 15s ease infinite;
+      overflow-x:hidden;
+    }
+    @keyframes moveGradient{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    /* ----- Layout ----- */
+    .wrap{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding:clamp(16px,3vw,40px);
+    }
+    .card{
+      width:min(920px,96vw);
+      backdrop-filter: blur(14px) saturate(140%);
+      background: var(--glass);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:28px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.15);
+      padding:clamp(20px,4vw,44px);
+      position:relative;
+      overflow:hidden;
+    }
+    .badge{
+      position:absolute;
+      top:16px; right:16px;
+      font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+      color:#0f172a;
+      background:#e2e8f0;
+      border-radius:999px;
+      padding:6px 10px;
+      font-weight:700;
+      box-shadow: inset 0 0 0 1px #94a3b8;
+    }
+    h1{
+      margin:0 0 .35em;
+      font-size:clamp(26px,4.2vw,48px);
+      line-height:1.1;
+      text-shadow: 0 2px 16px rgba(0,0,0,.28);
+    }
+    .bigline{
+      font-size:clamp(22px,3.5vw,36px);
+      line-height:1.2;
+      margin:0 0 .4em;
+      font-weight:800;
+    }
+    .emoji{
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));
+    }
+    p{
+      margin:.2em 0 1.2em;
+      color:var(--muted);
+      font-size:clamp(14px,2.1vw,18px);
+    }
+
+    /* ----- CTA Button (WhatsApp) ----- */
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      gap:.6em;
+      font-weight:800;
+      text-decoration:none;
+      color:#0b1220;
+      background: linear-gradient(180deg,#25D366,#21c85d);
+      border:0;
+      padding:16px 22px;
+      border-radius:16px;
+      box-shadow: 0 10px 24px rgba(14,159,110,.45), 0 2px 0 rgba(255,255,255,.35) inset;
+      transform: translateY(0);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .cta:hover{ transform: translateY(-2px); filter:brightness(1.05); }
+    .cta:active{ transform: translateY(0); }
+    .cta small{ opacity:.9; font-weight:700; }
+    .cta .wa{
+      width:22px; height:22px; display:inline-block;
+      background: currentColor; -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 448 512"><path fill="white" d="M380.9 97.1C339-2.3 236.7-22.9 149 34.9 86.2 77.4 53.9 152.8 67.3 227.8L48 304l78.7-19.1c70.5 37.3 156.6 29.9 216.9-23.5 66.5-58.9 86-154.3 37.3-233.3zM224 392c-33.3 0-66.1-9-94.6-26.3l-6.8-4.1-46.9 11.4 12.5-45.7-4.4-7.1C61 286.9 51 256.9 51 226 51 134.5 125.5 60 217 60s166 74.5 166 166-74.5 166-166 166zm89.4-109.1c-4.9-2.5-29.1-14.4-33.6-16-4.5-1.7-7.8-2.5-11.2 2.5-3.3 4.9-12.9 16-15.8 19.3-2.9 3.3-5.8 3.7-10.7 1.2-4.9-2.5-20.7-7.6-39.4-24.3-14.6-12.9-24.5-28.8-27.4-33.7-2.9-4.9-.3-7.6 2.2-10.1 2.3-2.3 4.9-5.9 7.3-8.8 2.4-2.9 3.3-4.9 5-8.2 1.7-3.3.8-6.2-.4-8.7-1.2-2.5-11.2-27.1-15.4-37.2-4-9.6-8.1-8.3-11.2-8.5-2.9-.2-6.2-.2-9.5-.2s-8.7 1.2-13.3 6.2c-4.6 4.9-17.4 17-17.4 41.5 0 24.5 17.8 48.1 20.3 51.4 2.5 3.3 34.9 53.3 84.5 74.8 11.8 5.1 21 8.1 28.2 10.4 11.8 3.8 22.5 3.3 31 2 9.5-1.4 29.1-11.9 33.2-23.4 4.1-11.5 4.1-21.4 2.9-23.4-1.1-2-4.5-3.2-9.4-5.7z"/></svg>') no-repeat center / contain;
+              mask: url('data:image/svg+xml;utf8,<svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"512\\" height=\\"512\\" viewBox=\\"0 0 448 512\\"><path fill=\\"white\\" d=\\"M380.9 97.1C339-2.3 236.7-22.9 149 34.9 86.2 77.4 53.9 152.8 67.3 227.8L48 304l78.7-19.1c70.5 37.3 156.6 29.9 216.9-23.5 66.5-58.9 86-154.3 37.3-233.3zM224 392c-33.3 0-66.1-9-94.6-26.3l-6.8-4.1-46.9 11.4 12.5-45.7-4.4-7.1C61 286.9 51 256.9 51 226 51 134.5 125.5 60 217 60s166 74.5 166 166-74.5 166-166 166zm89.4-109.1c-4.9-2.5-29.1-14.4-33.6-16-4.5-1.7-7.8-2.5-11.2 2.5-3.3 4.9-12.9 16-15.8 19.3-2.9 3.3-5.8 3.7-10.7 1.2-4.9-2.5-20.7-7.6-39.4-24.3-14.6-12.9-24.5-28.8-27.4-33.7-2.9-4.9-.3-7.6 2.2-10.1 2.3-2.3 4.9-5.9 7.3-8.8 2.4-2.9 3.3-4.9 5-8.2 1.7-3.3.8-6.2-.4-8.7-1.2-2.5-11.2-27.1-15.4-37.2-4-9.6-8.1-8.3-11.2-8.5-2.9-.2-6.2-.2-9.5-.2s-8.7 1.2-13.3 6.2c-4.6 4.9-17.4 17-17.4 41.5 0 24.5 17.8 48.1 20.3 51.4 2.5 3.3 34.9 53.3 84.5 74.8 11.8 5.1 21 8.1 28.2 10.4 11.8 3.8 22.5 3.3 31 2 9.5-1.4 29.1-11.9 33.2-23.4 4.1-11.5 4.1-21.4 2.9-23.4-1.1-2-4.5-3.2-9.4-5.7z\\"/></svg>') no-repeat center / contain;
+    }
+
+    /* ----- Fun confetti sparkles ----- */
+    .sparkle{
+      position:absolute; inset:0; pointer-events:none;
+      opacity:.5; mix-blend-mode:screen;
+    }
+    .dot{
+      position:absolute; width:8px; height:8px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.1) 60%);
+      animation: float 10s linear infinite;
+    }
+    @keyframes float{
+      0%{transform:translateY(0) translateX(0) scale(1)}
+      100%{transform:translateY(-140vh) translateX(20vw) scale(1.6)}
+    }
+
+    /* ----- Footer note ----- */
+    .note{
+      font-size:12px; opacity:.8; margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">Birthday Prank 🎉</span>
+
+      <h1>Happy Birthday, Bestie! <span class="emoji">🎂🎈</span></h1>
+
+      <div class="bigline">
+        “Click for private hot 🔥🥵 massage and ShakaLaka Boom Boom”
+      </div>
+
+      <p>
+        <strong>Private manager DANISH HARAL FROM DUBAI</strong> — click to get personal number
+        <strong>(03086594577)</strong>. Add this number on WhatsApp and get your <em>exclusive</em> surprise!
+      </p>
+
+      <a class="cta" href="https://wa.me/923086594577?text=Assalam%20o%20Alaikum%20Danish!%20Send%20me%20the%20%27private%20number%27%20%E2%80%94%20I%27m%20here%20for%20ShakaLaka%20Boom%20Boom%20%F0%9F%94%A5%F0%9F%A5%B5" target="_blank" rel="noopener">
+        <span class="wa" aria-hidden="true"></span>
+        <span>WhatsApp Now</span>
+        <small>(03086594577)</small>
+      </a>
+
+      <div class="note">P.S. Relax — it’s a harmless birthday prank page. Have fun and share laughs responsibly! 😄</div>
+
+      <!-- sparkles -->
+      <div class="sparkle" id="sparkles"></div>
+    </div>
+  </div>
+
+  <script>
+    // Generate floating sparkles (light confetti)
+    const container = document.getElementById('sparkles');
+    const count = 60;
+    for(let i=0; i<count; i++){
+      const d = document.createElement('div');
+      d.className = 'dot';
+      const size = Math.random()*10 + 5;
+      d.style.width = size+'px';
+      d.style.height = size+'px';
+      d.style.left = Math.random()*100 + 'vw';
+      d.style.bottom = (-Math.random()*100) + 'vh';
+      d.style.animationDelay = (Math.random()*10)+'s';
+      d.style.opacity = (0.3 + Math.random()*0.7);
+      container.appendChild(d);
+    }
+  </script>
+</body>
+</html>
